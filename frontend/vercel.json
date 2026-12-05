@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://rodic-c6kq.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://rodic-c6kq.onrender.com/health"
+    }
+  ]
+}
