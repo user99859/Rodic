@@ -38,6 +38,26 @@ class LLMClient(Protocol):
         """Yield (text_delta, tokens_in_if_known, tokens_out_if_known)."""
 
 
+def _raise_for_provider_error(resp: httpx.Response) -> None:
+    if resp.is_success:
+        return
+
+    resp.read()
+    message = f"LLM provider returned HTTP {resp.status_code}"
+    try:
+        data = resp.json()
+    except ValueError:
+        data = None
+
+    if isinstance(data, dict):
+        error = data.get("error")
+        detail = error.get("message") if isinstance(error, dict) else error
+        if isinstance(detail, str) and detail.strip():
+            message = f"{message}: {detail.strip()[:500]}"
+
+    raise RuntimeError(message)
+
+
 class OpenAICompatibleLLM:
     """HTTP client talking to any OpenAI-compatible /chat/completions endpoint."""
 
@@ -47,6 +67,31 @@ class OpenAICompatibleLLM:
         self.model = model
         self.timeout = timeout
 
+    def _payload(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        temperature: float,
+        stream: bool,
+    ) -> dict[str, object]:
+        payload: dict[str, object] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": stream,
+        }
+        if not self._is_gemini_35_or_newer():
+            payload["temperature"] = temperature
+        return payload
+
+    def _is_gemini_35_or_newer(self) -> bool:
+        if not self.base_url.startswith("https://generativelanguage.googleapis.com/"):
+            return False
+        match = re.match(r"^gemini-(\d+)(?:\.(\d+))?", self.model)
+        if match is None:
+            return False
+        version = (int(match.group(1)), int(match.group(2) or 0))
+        return version >= (3, 5)
+
     def _headers(self) -> dict[str, str]:
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -55,15 +100,10 @@ class OpenAICompatibleLLM:
 
     def complete(self, messages: list[dict[str, str]], *, temperature: float = 0.0) -> LLMResult:
         url = f"{self.base_url}/chat/completions"
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": temperature,
-            "stream": False,
-        }
+        payload = self._payload(messages, temperature=temperature, stream=False)
         with httpx.Client(timeout=self.timeout) as client:
             resp = client.post(url, headers=self._headers(), json=payload)
-            resp.raise_for_status()
+            _raise_for_provider_error(resp)
             data = resp.json()
 
         text = data["choices"][0]["message"]["content"] or ""
@@ -79,17 +119,12 @@ class OpenAICompatibleLLM:
         temperature: float = 0.0,
     ) -> Iterator[tuple[str, int | None, int | None]]:
         url = f"{self.base_url}/chat/completions"
-        payload = {
-            "model": self.model,
-            "messages": messages,
-            "temperature": temperature,
-            "stream": True,
-        }
+        payload = self._payload(messages, temperature=temperature, stream=True)
         tok_in: int | None = None
         tok_out: int | None = None
         with httpx.Client(timeout=self.timeout) as client:
             with client.stream("POST", url, headers=self._headers(), json=payload) as resp:
-                resp.raise_for_status()
+                _raise_for_provider_error(resp)
                 for line in resp.iter_lines():
                     if not line or not line.startswith("data:"):
                         continue

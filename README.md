@@ -36,6 +36,7 @@ All 4 starter accounts are seeded as `active` (`must_change_password=false`) by 
 ## LLM Configuration
 
 Default model: **`gemini-3.5-flash-lite`** (configured in `.env.example` via `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`). When `LLM_API_KEY` is unset or left as the placeholder, the backend uses `MockLLMClient` so local development and automated tests run cleanly offline.
+For Gemini 3.5 and newer models, the client omits the deprecated `temperature` parameter. Provider error messages are returned in chat when a request is rejected.
 
 To plug in a **Gemini free-tier key**:
 ```env
