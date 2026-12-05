@@ -38,12 +38,13 @@ class LLMClient(Protocol):
         """Yield (text_delta, tokens_in_if_known, tokens_out_if_known)."""
 
 
-def _raise_for_provider_error(resp: httpx.Response) -> None:
+def _raise_for_provider_error(resp: httpx.Response, api_key: str = "") -> None:
     if resp.is_success:
         return
 
     resp.read()
     message = f"LLM provider returned HTTP {resp.status_code}"
+    detail: str | None = None
     try:
         data = resp.json()
     except ValueError:
@@ -51,9 +52,19 @@ def _raise_for_provider_error(resp: httpx.Response) -> None:
 
     if isinstance(data, dict):
         error = data.get("error")
-        detail = error.get("message") if isinstance(error, dict) else error
-        if isinstance(detail, str) and detail.strip():
-            message = f"{message}: {detail.strip()[:500]}"
+        if isinstance(error, dict):
+            detail = error.get("message") or error.get("detail")
+        elif isinstance(error, str):
+            detail = error
+        if not detail:
+            detail = data.get("message") or data.get("detail")
+
+    if not isinstance(detail, str) or not detail.strip():
+        detail = resp.text.strip()
+    if detail:
+        if api_key:
+            detail = detail.replace(api_key, "[redacted]")
+        message = f"{message}: {detail[:500]}"
 
     raise RuntimeError(message)
 
@@ -103,7 +114,7 @@ class OpenAICompatibleLLM:
         payload = self._payload(messages, temperature=temperature, stream=False)
         with httpx.Client(timeout=self.timeout) as client:
             resp = client.post(url, headers=self._headers(), json=payload)
-            _raise_for_provider_error(resp)
+            _raise_for_provider_error(resp, self.api_key)
             data = resp.json()
 
         text = data["choices"][0]["message"]["content"] or ""
@@ -124,7 +135,7 @@ class OpenAICompatibleLLM:
         tok_out: int | None = None
         with httpx.Client(timeout=self.timeout) as client:
             with client.stream("POST", url, headers=self._headers(), json=payload) as resp:
-                _raise_for_provider_error(resp)
+                _raise_for_provider_error(resp, self.api_key)
                 for line in resp.iter_lines():
                     if not line or not line.startswith("data:"):
                         continue

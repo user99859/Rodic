@@ -53,3 +53,27 @@ def test_provider_http_error_includes_provider_message() -> None:
 
     with pytest.raises(RuntimeError, match="Unsupported model name"):
         _raise_for_provider_error(response)
+
+
+def test_provider_http_error_includes_plain_text_body() -> None:
+    response = httpx.Response(
+        400,
+        text="Invalid model configuration",
+        request=httpx.Request("POST", "https://example.test/chat/completions"),
+    )
+
+    with pytest.raises(RuntimeError, match="Invalid model configuration"):
+        _raise_for_provider_error(response)
+
+
+def test_provider_http_error_redacts_api_key() -> None:
+    secret = "sensitive-test-key"
+    response = httpx.Response(
+        400,
+        text=f"Rejected credential {secret}",
+        request=httpx.Request("POST", "https://example.test/chat/completions"),
+    )
+
+    with pytest.raises(RuntimeError, match=r"\[redacted\]") as exc_info:
+        _raise_for_provider_error(response, secret)
+    assert secret not in str(exc_info.value)
