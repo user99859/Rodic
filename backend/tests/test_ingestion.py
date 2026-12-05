@@ -4,17 +4,21 @@ from __future__ import annotations
 
 import pathlib
 from collections.abc import Generator
+from datetime import date
 
 import fitz
 import pytest
+import yaml
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, select
 
+from app.core.config import Settings
 from app.db.models import Amendment, Chunk, Document, User
 from app.db.seed import DEFAULT_SEED_PASSWORD
 from app.db.session import SessionLocal
 from app.ingestion.chunker import build_chunks, count_tokens
 from app.ingestion.embedder import FakeEmbedder
+from app.ingestion.loader import load_manifest_if_needed
 from app.ingestion.pdf_extractor import extract_document
 from app.ingestion.pipeline import process_document
 
@@ -93,6 +97,63 @@ def _make_scanned_pdf(path: pathlib.Path, ocr_text: str) -> None:
     page.insert_image(fitz.Rect(0, 0, page.rect.width, page.rect.height), stream=png_bytes)
     out.save(path)
     out.close()
+
+
+def test_loader_restores_missing_manifest_pdf(
+    tmp_path: pathlib.Path,
+    created_doc_groups: list[str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Existing seed rows get their bundled PDF restored after ephemeral storage resets."""
+    import app.ingestion.loader as loader
+
+    doc_group_id = "grp-restorable-seed-test"
+    source_pdf = tmp_path / "sample_pdfs" / "sample.pdf"
+    source_pdf.parent.mkdir()
+    source_pdf.write_bytes(b"%PDF-1.4 sample")
+    manifest_path = tmp_path / "manifest.yaml"
+    manifest_path.write_text(
+        yaml.safe_dump(
+            {
+                "documents": [
+                    {
+                        "filename": source_pdf.name,
+                        "doc_group_id": doc_group_id,
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    upload_dir = tmp_path / "uploads"
+    missing_path = upload_dir / "previous-upload.pdf"
+    monkeypatch.setattr(
+        loader,
+        "get_settings",
+        lambda: Settings(upload_dir=str(upload_dir)),
+    )
+
+    with SessionLocal() as db:
+        doc = Document(
+            doc_group_id=doc_group_id,
+            version=1,
+            title="Restorable seed document",
+            doc_type="spec",
+            issue_date=date(2025, 1, 1),
+            effective_date=date(2025, 1, 1),
+            status="queued",
+            is_current=False,
+            file_path=str(missing_path),
+        )
+        db.add(doc)
+        db.commit()
+        created_doc_groups.append(doc_group_id)
+
+        assert load_manifest_if_needed(db, manifest_path) == 0
+        db.refresh(doc)
+        restored_path = pathlib.Path(doc.file_path)
+        assert restored_path.is_file()
+        assert restored_path.read_bytes() == source_pdf.read_bytes()
 
 
 def test_chunker_preserves_table_in_one_chunk_and_extracts_clauses(tmp_path: pathlib.Path) -> None:

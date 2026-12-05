@@ -18,6 +18,10 @@ On startup, `api` automatically applies Alembic migrations, seeds demo users/pac
 | `worker` | — | Background PDF/OCR/embedding poller (`FOR UPDATE SKIP LOCKED`) |
 | `db` | `localhost:5432` | PostgreSQL 16 + `pgvector` (vectors, `tsvector`, ACLs) |
 
+### Single-container demo deployment
+
+For a Render demo without shared file storage, set `RUN_INLINE_WORKER=true` on the API service. The API starts the queue worker in the same container so both processes can access `/app/uploads`; do not also deploy a separate worker service in this mode. Free instances use ephemeral storage, so uploaded PDFs are not durable across restarts.
+
 ## Seed Users (Password: `Demo@1234`)
 
 All 4 starter accounts are seeded as `active` (`must_change_password=false`) by `backend/app/db/seed.py`. New users can also request access via **Create account** on the login page (`status=pending` until an admin approves their role/packages under **Admin -> Users**), or an admin can add users directly with a temporary password forced to change at first login.

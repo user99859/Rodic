@@ -42,13 +42,24 @@ def load_manifest_if_needed(db: Session, manifest_path: pathlib.Path | None = No
     added = 0
     for item in entries:
         doc_group_id = item["doc_group_id"]
+        src_pdf = pdf_root / item["filename"]
         existing = db.scalar(
-            select(Document).where(Document.doc_group_id == doc_group_id)
+            select(Document)
+            .where(Document.doc_group_id == doc_group_id)
+            .order_by(Document.version.asc())
+            .limit(1)
         )
         if existing is not None:
+            if (
+                existing.version == 1
+                and not pathlib.Path(existing.file_path).is_file()
+                and src_pdf.is_file()
+            ):
+                dest_pdf = upload_dir / f"{doc_group_id}_v1_{item['filename']}"
+                shutil.copy2(src_pdf, dest_pdf)
+                existing.file_path = str(dest_pdf)
             continue
 
-        src_pdf = pdf_root / item["filename"]
         if not src_pdf.exists():
             continue
 

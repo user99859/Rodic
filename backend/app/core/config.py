@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     upload_dir: str = "/app/uploads"
     max_upload_mb: int = 50
     worker_poll_seconds: float = 2.0
+    run_inline_worker: bool = False
     no_answer_sim_threshold: float = 0.66
     chat_rate_limit_per_min: int = 30
 

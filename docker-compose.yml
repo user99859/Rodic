@@ -31,6 +31,7 @@ services:
       PRICE_IN_PER_1K: ${PRICE_IN_PER_1K:-0.0}
       PRICE_OUT_PER_1K: ${PRICE_OUT_PER_1K:-0.0}
       UPLOAD_DIR: /app/uploads
+      RUN_INLINE_WORKER: ${RUN_INLINE_WORKER:-false}
     ports:
       - "8000:8000"
     volumes:

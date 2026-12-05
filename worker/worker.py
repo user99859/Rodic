@@ -2,8 +2,8 @@
 
 import logging
 import signal
-import time
 from datetime import UTC, datetime
+from threading import Event
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -20,13 +20,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger("rodicrag.worker")
 
-_stop_requested = False
+_stop_requested = Event()
 
 
 def _handle_signal(signum: int, _frame: object) -> None:
-    global _stop_requested
     logger.info("Received signal %s; stopping worker loop after current tick.", signum)
-    _stop_requested = True
+    _stop_requested.set()
 
 
 def claim_next_job(db: Session) -> Job | None:
@@ -49,15 +48,16 @@ def claim_next_job(db: Session) -> Job | None:
     return job
 
 
-def run_worker_loop() -> None:
+def run_worker_loop(stop_event: Event | None = None) -> None:
     """Poll the jobs table until a shutdown signal is received."""
+    active_stop_event = stop_event if stop_event is not None else _stop_requested
     settings = get_settings()
     poll_seconds = settings.worker_poll_seconds
     logger.info("Worker started (poll interval: %.1fs); loading embedder...", poll_seconds)
     embedder = get_embedder()
     logger.info("Embedder ready; polling jobs table.")
 
-    while not _stop_requested:
+    while not active_stop_event.is_set():
         with SessionLocal() as db:
             job = claim_next_job(db)
             if job is not None:
@@ -70,7 +70,7 @@ def run_worker_loop() -> None:
                     doc.status,
                 )
                 continue
-        time.sleep(poll_seconds)
+        active_stop_event.wait(poll_seconds)
 
     logger.info("Worker stopped cleanly.")
 

@@ -21,6 +21,7 @@ COPY backend /app
 COPY scripts /app/scripts
 COPY data /app/data
 COPY eval /app/eval
+COPY worker /app/worker
 
 RUN mkdir -p /app/uploads
 
