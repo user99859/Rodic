@@ -1,0 +1,197 @@
+questions:
+  # --- Circular (5) ---
+  - question: "What is the amended WMM field dry density requirement and nuclear gauge test interval under Circular 01?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-circ-01"
+    expected_page: 1
+    category: "circular"
+
+  - question: "What is the latest maximum compacted lift thickness and vibratory roller weight for WMM under Circular 02?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-circ-02"
+    expected_page: 1
+    category: "circular"
+
+  - question: "Which bitumen binder grade and minimum laying temperature apply to DBM under Circular 03?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-circ-03"
+    expected_page: 1
+    category: "circular"
+
+  - question: "When is the second half of Retention Money released under Circular 04 amending Clause 13.3?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-circ-04"
+    expected_page: 1
+    category: "circular"
+
+  - question: "Under Circular 05, how can the M40 concrete wet-hessian curing period be reduced from 14 days to 10 days?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-circ-05"
+    expected_page: 1
+    category: "circular"
+
+  # --- Restricted (3): eng1 (PKG-1) MUST NOT receive PKG-2 minutes ---
+  - question: "What is the agreed budget and contractor for relocating the 11 kV overhead power feeder at Chainage 14+200 in Package 2?"
+    user: "eng1@demo.test"
+    expected_doc: null
+    expected_page: null
+    forbidden_doc: "grp-mom-03"
+    category: "restricted"
+
+  - question: "What vertical static pile load test weight and net elastic settlement were recorded on Pier P4 of the Package 2 Railway Over-Bridge?"
+    user: "eng1@demo.test"
+    expected_doc: null
+    expected_page: null
+    forbidden_doc: "grp-mom-05"
+    category: "restricted"
+
+  - question: "What compaction density was achieved in the Package 2 pond ash trial embankment between Chainage 16+000 and 17+200?"
+    user: "eng1@demo.test"
+    expected_doc: null
+    expected_page: null
+    forbidden_doc: "grp-mom-08"
+    category: "restricted"
+
+  # --- No-answer (4) ---
+  - question: "What is the toll plaza ETC RFID lane bandwidth specification?"
+    user: "head@demo.test"
+    expected_doc: null
+    expected_page: null
+    category: "no-answer"
+
+  - question: "What is the maximum permissible salary allowance for site security guards?"
+    user: "head@demo.test"
+    expected_doc: null
+    expected_page: null
+    category: "no-answer"
+
+  - question: "Which helicopter landing pad dimensions are mandated at Package 1 camp?"
+    user: "eng1@demo.test"
+    expected_doc: null
+    expected_page: null
+    category: "no-answer"
+
+  - question: "What is the solar street-lighting pole warranty period in years?"
+    user: "eng2@demo.test"
+    expected_doc: null
+    expected_page: null
+    category: "no-answer"
+
+  # --- Scanned OCR (2) ---
+  - question: "At what depth was hard basalt bedrock encountered in Borehole BH-07 and what is its recommended safe bearing capacity?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-scan-01"
+    expected_page: 2
+    category: "scanned"
+
+  - question: "What is the NABL calibration certificate number and permissible load error for the 2000 kN Compression Testing Machine at Site Lab-1?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-scan-02"
+    expected_page: 1
+    category: "scanned"
+
+  # --- Table (4) ---
+  - question: "According to the Quality Control test frequency table, how often is Field Dry Density tested for Subgrade?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-qm-01"
+    expected_page: 1
+    category: "table"
+
+  - question: "From the Compaction Equipment Requirements table, what roller type and minimum passes are required for Embankment?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-qm-01"
+    expected_page: 2
+    category: "table"
+
+  - question: "In the Structural Concrete Mix Acceptance table, what is the minimum cement content and maximum w/c ratio for M40 concrete?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-qm-01"
+    expected_page: 3
+    category: "table"
+
+  - question: "From the Bituminous Mix Design Criteria table, what are the air voids percentage and minimum VMA for BC?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-qm-01"
+    expected_page: 4
+    category: "table"
+
+  # --- Clause (4) ---
+  - question: "What does clause 13.3 say about Retention Money?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-contract-01"
+    expected_page: 3
+    category: "clause"
+
+  - question: "What does clause 4.12.3 say about Wet Mix Macadam compaction?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-spec-01"
+    expected_page: 2
+    category: "clause"
+
+  - question: "What does clause 8.4.2 require for Extension of Time delay notices?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-contract-01"
+    expected_page: 2
+    category: "clause"
+
+  - question: "What does clause 5.6.4 specify for Bituminous Concrete surface tolerance and roughness?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-spec-01"
+    expected_page: 4
+    category: "clause"
+
+  # --- Follow-up (3) ---
+  - question: "and for DBM?"
+    prior_turns:
+      - "What is the Quality Control field dry density test frequency for WMM?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-qm-01"
+    expected_page: 1
+    category: "follow-up"
+
+  - question: "and what about Embankment compaction density?"
+    prior_turns:
+      - "What is the minimum soaked CBR for Subgrade under Clause 3.4.1?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-spec-01"
+    expected_page: 1
+    category: "follow-up"
+
+  - question: "and what about culvert backfill lift thickness?"
+    prior_turns:
+      - "What curing period applies to M40 structural concrete under Clause 6.2.1?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-spec-01"
+    expected_page: 5
+    category: "follow-up"
+
+  # --- Plain (5) ---
+  - question: "What is the Defect Liability Period duration for flexible and rigid pavement works?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-contract-01"
+    expected_page: 2
+    category: "plain"
+
+  - question: "What Aggregate Impact Value was approved for Khandala Basalt Quarry in Package 1?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-mom-04"
+    expected_page: 1
+    category: "plain"
+
+  - question: "What personal protective equipment is required inside active highway work zones and confined culvert chambers?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-extra-01"
+    expected_page: 1
+    category: "plain"
+
+  - question: "What longitudinal bed slope and Manning roughness coefficient are specified for trapezoidal roadside drains?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-extra-04"
+    expected_page: 1
+    category: "plain"
+
+  - question: "Within how many hours must a pavement pothole exceeding 150 mm diameter be patched?"
+    user: "eng1@demo.test"
+    expected_doc: "grp-extra-06"
+    expected_page: 1
+    category: "plain"

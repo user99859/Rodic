@@ -1,0 +1,212 @@
+documents:
+- filename: 01_contract_conditions.pdf
+  doc_group_id: grp-contract-01
+  title: Conditions of Contract - National Highway Project
+  doc_type: contract
+  issue_date: '2025-01-05'
+  effective_date: '2025-01-15'
+  package: all
+- filename: 02_technical_specifications.pdf
+  doc_group_id: grp-spec-01
+  title: Technical Specifications for Highway Construction
+  doc_type: spec
+  issue_date: '2025-01-10'
+  effective_date: '2025-01-15'
+  package: all
+- filename: 03_quality_manual.pdf
+  doc_group_id: grp-qm-01
+  title: Project Quality Control Manual
+  doc_type: quality_manual
+  issue_date: '2025-01-12'
+  effective_date: '2025-01-20'
+  package: all
+- filename: 04_circular_01_wmm_compaction.pdf
+  doc_group_id: grp-circ-01
+  title: Circular No. 01/2025 - Amendment to Clause 4.12.3 (WMM Density)
+  doc_type: circular
+  issue_date: '2025-03-20'
+  effective_date: '2025-04-01'
+  package: all
+  amendment:
+    target_doc_group_id: grp-spec-01
+    target_clause: 4.12.3
+    effective_date: '2025-04-01'
+    change_summary: Raised WMM compaction requirement from 98% to 98.5% MDD with nuclear
+      gauge check every 250 m2.
+- filename: 05_circular_02_wmm_compaction_rev.pdf
+  doc_group_id: grp-circ-02
+  title: Circular No. 02/2025 - Revised Amendment to Clause 4.12.3 (WMM Lift Thickness)
+  doc_type: circular
+  issue_date: '2025-06-15'
+  effective_date: '2025-07-01'
+  package: all
+  amendment:
+    target_doc_group_id: grp-spec-01
+    target_clause: 4.12.3
+    effective_date: '2025-07-01'
+    change_summary: Maintains 98.5% MDD and reduces max WMM lift thickness from 200
+      mm to 175 mm.
+- filename: 06_circular_03_dbm_binder.pdf
+  doc_group_id: grp-circ-03
+  title: Circular No. 03/2025 - Amendment to Clause 5.3.2 (DBM Binder Grade)
+  doc_type: circular
+  issue_date: '2025-05-01'
+  effective_date: '2025-05-15'
+  package: all
+  amendment:
+    target_doc_group_id: grp-spec-01
+    target_clause: 5.3.2
+    effective_date: '2025-05-15'
+    change_summary: Upgrades DBM binder grade from VG-30 to VG-40 and raises minimum
+      laying temperature to 145 C.
+- filename: 07_circular_04_retention_release.pdf
+  doc_group_id: grp-circ-04
+  title: Circular No. 04/2025 - Amendment to Clause 13.3 (Retention Release)
+  doc_type: circular
+  issue_date: '2025-05-20'
+  effective_date: '2025-06-01'
+  package: all
+  amendment:
+    target_doc_group_id: grp-contract-01
+    target_clause: '13.3'
+    effective_date: '2025-06-01'
+    change_summary: Extends second-half retention release window from 14 days to 28
+      days and permits BG substitution.
+- filename: 08_circular_05_curing_period.pdf
+  doc_group_id: grp-circ-05
+  title: Circular No. 05/2025 - Amendment to Clause 6.2.1 (M40 Concrete Curing)
+  doc_type: circular
+  issue_date: '2025-07-20'
+  effective_date: '2025-08-01'
+  package: all
+  amendment:
+    target_doc_group_id: grp-spec-01
+    target_clause: 6.2.1
+    effective_date: '2025-08-01'
+    change_summary: Allows 10-day wet curing (down from 14 days) when ASTM C309 curing
+      compound is applied.
+- filename: 09_circular_06_subgrade_cbr.pdf
+  doc_group_id: grp-circ-06
+  title: Circular No. 06/2025 - Amendment to Clause 3.4.1 (Subgrade CBR)
+  doc_type: circular
+  issue_date: '2025-09-01'
+  effective_date: '2025-09-15'
+  package: all
+  amendment:
+    target_doc_group_id: grp-spec-01
+    target_clause: 3.4.1
+    effective_date: '2025-09-15'
+    change_summary: Raises minimum 4-day soaked CBR for top 500 mm subgrade from 8%
+      to 10%.
+- filename: 10_mom_01_kickoff_all.pdf
+  doc_group_id: grp-mom-01
+  title: Minutes of Project Kickoff Meeting (All Packages)
+  doc_type: minutes
+  issue_date: '2025-02-01'
+  effective_date: '2025-02-01'
+  package: all
+- filename: 11_mom_02_pkg1_drainage.pdf
+  doc_group_id: grp-mom-02
+  title: Minutes of Package 1 Drainage Review Meeting
+  doc_type: minutes
+  issue_date: '2025-03-10'
+  effective_date: '2025-03-10'
+  package: PKG-1
+- filename: 12_mom_03_pkg2_land_utility.pdf
+  doc_group_id: grp-mom-03
+  title: Minutes of Package 2 Utility Shifting Meeting
+  doc_type: minutes
+  issue_date: '2025-04-18'
+  effective_date: '2025-04-18'
+  package: PKG-2
+- filename: 13_mom_04_pkg1_quarry.pdf
+  doc_group_id: grp-mom-04
+  title: Minutes of Package 1 Aggregate Quarry Approval
+  doc_type: minutes
+  issue_date: '2025-05-05'
+  effective_date: '2025-05-05'
+  package: PKG-1
+- filename: 14_mom_05_pkg2_rob_pier.pdf
+  doc_group_id: grp-mom-05
+  title: Minutes of Package 2 ROB Pier P4 Load Test
+  doc_type: minutes
+  issue_date: '2025-06-12'
+  effective_date: '2025-06-12'
+  package: PKG-2
+- filename: 15_mom_06_safety_all.pdf
+  doc_group_id: grp-mom-06
+  title: Minutes of Monthly Joint Safety Review (All Packages)
+  doc_type: minutes
+  issue_date: '2025-07-08'
+  effective_date: '2025-07-08'
+  package: all
+- filename: 16_mom_07_pkg1_batching.pdf
+  doc_group_id: grp-mom-07
+  title: Minutes of Package 1 Hot-Mix Plant Calibration
+  doc_type: minutes
+  issue_date: '2025-08-14'
+  effective_date: '2025-08-14'
+  package: PKG-1
+- filename: 17_mom_08_pkg2_embankment.pdf
+  doc_group_id: grp-mom-08
+  title: Minutes of Package 2 Fly-Ash Embankment Trial
+  doc_type: minutes
+  issue_date: '2025-09-02'
+  effective_date: '2025-09-02'
+  package: PKG-2
+- filename: 18_scanned_geotech_appendix.pdf
+  doc_group_id: grp-scan-01
+  title: Geotechnical Field Log Appendix B (Scanned)
+  doc_type: other
+  issue_date: '2025-02-15'
+  effective_date: '2025-02-15'
+  package: all
+- filename: 19_scanned_lab_calibration.pdf
+  doc_group_id: grp-scan-02
+  title: NABL Site Lab Calibration Certificate (Scanned)
+  doc_type: quality_manual
+  issue_date: '2025-03-12'
+  effective_date: '2025-03-12'
+  package: all
+- filename: 20_safety_manual.pdf
+  doc_group_id: grp-extra-01
+  title: Highway Construction Site Safety Manual
+  doc_type: other
+  issue_date: '2025-01-18'
+  effective_date: '2025-01-18'
+  package: all
+- filename: 21_traffic_management_plan.pdf
+  doc_group_id: grp-extra-02
+  title: Work Zone Traffic Management Plan
+  doc_type: other
+  issue_date: '2025-01-22'
+  effective_date: '2025-01-22'
+  package: all
+- filename: 22_environmental_management_plan.pdf
+  doc_group_id: grp-extra-03
+  title: Environmental Management and Dust Control Plan
+  doc_type: other
+  issue_date: '2025-01-25'
+  effective_date: '2025-01-25'
+  package: all
+- filename: 23_drainage_design_basis.pdf
+  doc_group_id: grp-extra-04
+  title: Stormwater Drainage Design Basis Report
+  doc_type: spec
+  issue_date: '2025-01-28'
+  effective_date: '2025-01-28'
+  package: all
+- filename: 24_bridge_structures_manual.pdf
+  doc_group_id: grp-extra-05
+  title: Minor Bridges and Culverts Construction Manual
+  doc_type: spec
+  issue_date: '2025-02-02'
+  effective_date: '2025-02-02'
+  package: all
+- filename: 25_maintenance_operations_manual.pdf
+  doc_group_id: grp-extra-06
+  title: Routine Highway Maintenance Manual
+  doc_type: other
+  issue_date: '2025-02-06'
+  effective_date: '2025-02-06'
+  package: all

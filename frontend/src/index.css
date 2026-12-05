@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply m-0 font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  a {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-slate-900;
+  }
+
+  @media (max-width: 767px) {
+    button {
+      min-height: 44px;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm min-w-0 dark:bg-slate-900 dark:border-slate-800;
+  }
+
+  .muted {
+    @apply text-slate-600 dark:text-slate-400 text-sm;
+  }
+
+  .small-txt {
+    @apply text-xs;
+  }
+
+  .error {
+    @apply text-red-700 dark:text-red-400 text-sm font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg font-semibold text-sm bg-blue-700 text-white hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer dark:bg-blue-600 dark:hover:bg-blue-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] md:min-h-[38px] px-3 py-1.5 rounded-lg font-semibold text-sm bg-slate-200 text-slate-900 hover:bg-slate-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] md:min-h-[38px] px-3 py-1.5 rounded-lg font-semibold text-sm bg-red-600 text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer dark:bg-red-600 dark:hover:bg-red-500;
+  }
+
+  .input-field {
+    @apply w-full min-h-[44px] md:min-h-[38px] px-3 py-2 rounded-lg text-sm bg-white text-slate-900 border border-slate-300 placeholder:text-slate-500 dark:bg-slate-950 dark:text-slate-100 dark:border-slate-700 dark:placeholder:text-slate-400;
+  }
+
+  .field-label {
+    @apply flex flex-col gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge.ok {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border dark:border-emerald-800;
+  }
+
+  .badge.warn {
+    @apply bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 dark:border dark:border-amber-800;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide;
+  }
+
+  .status-pill.ready {
+    @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300;
+  }
+
+  .status-pill.queued,
+  .status-pill.processing {
+    @apply bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300;
+  }
+
+  .status-pill.failed {
+    @apply bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .data-table th,
+  .data-table td {
+    @apply text-left px-2 py-2 lg:px-3 lg:py-2.5 border-b border-slate-200 dark:border-slate-800 align-top;
+  }
+
+  .data-table th {
+    @apply font-semibold text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/60 whitespace-nowrap;
+  }
+
+  /* Markdown & Citation Chips */
+  .md-body {
+    @apply text-sm leading-relaxed break-words text-slate-900 dark:text-slate-100;
+  }
+
+  .md-body p {
+    @apply my-1.5 first:mt-0 last:mb-0;
+  }
+
+  .md-body h1,
+  .md-body h2,
+  .md-body h3,
+  .md-body h4 {
+    @apply font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1.5;
+  }
+
+  .md-body h3 {
+    @apply text-base;
+  }
+
+  .md-body h4 {
+    @apply text-sm;
+  }
+
+  .md-body ul,
+  .md-body ol {
+    @apply my-1.5 pl-5 space-y-1;
+  }
+
+  .md-body ul {
+    @apply list-disc;
+  }
+
+  .md-body ol {
+    @apply list-decimal;
+  }
+
+  .md-body blockquote {
+    @apply my-2 pl-3 border-l-4 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300;
+  }
+
+  .md-body code {
+    @apply bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-1.5 py-0.5 rounded font-mono text-xs break-all;
+  }
+
+  .md-pre {
+    @apply bg-slate-900 text-slate-100 rounded-lg p-3 overflow-x-auto max-w-full my-2 font-mono text-xs;
+  }
+
+  .md-pre code {
+    @apply bg-transparent p-0 text-inherit break-normal;
+  }
+
+  .md-table-wrap {
+    @apply overflow-x-auto max-w-full my-2.5 rounded-lg border border-slate-200 dark:border-slate-700;
+  }
+
+  .md-table-wrap table {
+    @apply w-full border-collapse text-xs sm:text-sm;
+  }
+
+  .md-table-wrap th,
+  .md-table-wrap td {
+    @apply border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-left;
+  }
+
+  .md-table-wrap th {
+    @apply bg-slate-100 dark:bg-slate-800 font-semibold whitespace-nowrap;
+  }
+
+  .md-body .katex {
+    @apply text-slate-900 dark:text-slate-100;
+    font-size: 1.02em;
+  }
+
+  .md-body .katex-display {
+    @apply overflow-x-auto overflow-y-hidden max-w-full py-1.5 my-2 text-slate-900 dark:text-slate-100;
+  }
+
+  .md-body .katex-display > .katex {
+    @apply inline-block max-w-none;
+  }
+
+  .md-body .katex-error {
+    @apply break-words max-w-full;
+  }
+
+  .cite-pending {
+    @apply inline-flex items-center mx-0.5 px-1.5 py-0.5 text-xs bg-slate-100 text-slate-600 border border-slate-300 rounded dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700;
+  }
+
+  .cite-chip {
+    @apply inline-flex items-center mx-0.5 px-2.5 py-1 md:py-0.5 min-h-[44px] md:min-h-[26px] text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-400 rounded-md hover:bg-amber-200 transition-colors cursor-pointer dark:bg-amber-900/60 dark:text-amber-200 dark:border-amber-600 dark:hover:bg-amber-900;
+  }
+
+  .msg-bubble.no-answer {
+    @apply bg-amber-50 border-amber-300 border-l-4 border-l-amber-500 dark:bg-amber-950/30 dark:border-amber-800 dark:border-l-amber-500;
+  }
+
+  .no-answer-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide bg-amber-200 text-amber-950 dark:bg-amber-900 dark:text-amber-200;
+  }
+
+  .closest-box {
+    @apply mt-3 p-3 bg-slate-50 border border-slate-200 border-l-4 border-l-slate-500 rounded-lg flex flex-col gap-2 dark:bg-slate-950/60 dark:border-slate-700 dark:border-l-slate-500;
+  }
+
+  .closest-title {
+    @apply text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300;
+  }
+
+  .closest-card {
+    @apply text-left w-full min-h-[44px] bg-white text-slate-900 border border-slate-200 rounded-lg p-2.5 hover:bg-slate-100 transition-colors cursor-pointer dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800;
+  }
+
+  .cite-card {
+    @apply text-left w-full min-h-[44px] md:min-h-[36px] bg-slate-50 text-slate-900 border border-slate-200 rounded-lg text-xs sm:text-sm font-medium px-3 py-2 hover:bg-slate-100 transition-colors cursor-pointer dark:bg-slate-800/70 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800;
+  }
+
+  .pdf-highlight {
+    @apply absolute bg-yellow-400/40 border-2 border-yellow-500 rounded-sm pointer-events-none;
+  }
+
+  .spinner {
+    @apply w-7 h-7 border-[3px] border-slate-300 border-t-blue-700 rounded-full animate-spin dark:border-slate-700 dark:border-t-blue-400;
+  }
+
+  .btn-spinner {
+    @apply w-3.5 h-3.5 border-2 border-slate-400 border-t-slate-900 rounded-full animate-spin dark:border-slate-500 dark:border-t-slate-100;
+  }
+}
